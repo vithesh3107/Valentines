@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fff5f9 0%, #f0e6ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Initial Screen */
+        .initial-screen {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .main-message {
+            font-size: clamp(28px, 5vw, 48px);
+            color: #d946a6;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .subtext {
+            font-size: clamp(16px, 3vw, 20px);
+            color: #b891c4;
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 70, 166, 0.2);
+        }
+
+        .yes-btn {
+            background-color: #ffb6d9;
+            color: #fff;
+            position: relative;
+        }
+
+        .yes-btn:hover {
+            background-color: #ff9ccb;
+            transform: scale(1.05);
+        }
+
+        .no-btn {
+            background-color: #d4a5e8;
+            color: #fff;
+        }
+
+        .no-btn:hover {
+            background-color: #c491db;
+        }
+
+        /* Final Screen */
+        .final-screen {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .final-message {
+            font-size: clamp(24px, 4vw, 42px);
+            color: #d946a6;
+            margin-bottom: 40px;
+            font-weight: bold;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        /* Photo Carousel */
+        .storybook-section {
+            display: none;
+            margin-top: 50px;
+            animation: fadeIn 1s ease-in 0.5s both;
+        }
+
+        .photo-caption {
+            font-size: 18px;
+            color: #b891c4;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .carousel-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(217, 70, 166, 0.15);
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff5f9 0%, #f0e6ff 100%);
+            font-size: 14px;
+            color: #b891c4;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ffb6d9;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background-color: #ff9ccb;
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #e0b5d8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #d946a6;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Floating Hearts */
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            animation: float 3s ease-in forwards;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .buttons-container {
+                gap: 20px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .carousel-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Initial Screen -->
+        <div class="initial-screen" id="initialScreen">
+            <div class="main-message">Kanak, will you be my Valentine? 💜</div>
+            <div class="subtext">From your Bangaram ❤️</div>
+            <div class="buttons-container">
+                <button class="yes-btn" id="yesBtn">YES</button>
+                <button class="no-btn" id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <!-- Final Screen -->
+        <div class="final-screen" id="finalScreen">
+            <div class="final-message">Nice try 😌 You're my Valentine anyway, Jaanu 💜</div>
+
+            <!-- Storybook Section -->
+            <div class="storybook-section" id="storybookSection">
+                <div class="photo-caption">Our little moments together 📖💞</div>
+                <div class="carousel-container">
+                    <div class="carousel">
+                        <div class="carousel-inner" id="carouselInner">
+                            <!-- Photos will be inserted here -->
+                        </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-btn" id="prevBtn">❮</button>
+                        <button class="carousel-btn" id="nextBtn">❯</button>
+                    </div>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const initialScreen = document.getElementById('initialScreen');
+        const finalScreen = document.getElementById('finalScreen');
+        const storybookSection = document.getElementById('storybookSection');
+        const carouselInner = document.getElementById('carouselInner');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const carouselDots = document.getElementById('carouselDots');
+
+        let currentSlide = 0;
+        let noButtonClicked = false;
+
+        // Array of photos - REPLACE THESE URLS WITH YOUR OWN PHOTOS
+        const photos = [
+            'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1494888286394-b3a84e6b5621?w=400&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1523438097911-512763fbf46e?w=400&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1516838853498-76719675fcf1?w=400&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400&h=400&fit=crop'
+        ];
+
+        // Initialize carousel
+        function initCarousel() {
+            photos.forEach((photo, index) => {
+                const item = document.createElement('div');
+                item.className = 'carousel-item';
+                item.innerHTML = `<img src="${photo}" alt="Our moment ${index + 1}">`;
+                carouselInner.appendChild(item);
+
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (index === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goToSlide(index));
+                carouselDots.appendChild(dot);
+            });
+        }
+
+        // Move YES button to random position on hover
+        yesBtn.addEventListener('mouseover', function() {
+            const randomX = Math.random() * (window.innerWidth - 150) - window.innerWidth / 2 + 300;
+            const randomY = Math.random() * (window.innerHeight - 150) - window.innerHeight / 2 + 300;
+            
+            yesBtn.style.position = 'fixed';
+            yesBtn.style.left = (window.innerWidth / 2 + randomX) + 'px';
+            yesBtn.style.top = (window.innerHeight / 2 + randomY) + 'px';
+        });
+
+        // NO button - change text to YES on hover
+        noBtn.addEventListener('mouseover', function() {
+            if (!noButtonClicked) {
+                noBtn.textContent = 'YES';
+                noButtonClicked = true;
+            }
+        });
+
+        // When NO/YES button is clicked
+        noBtn.addEventListener('click', function() {
+            showFinalScreen();
+        });
+
+        // When YES button is clicked
+        yesBtn.addEventListener('click', function() {
+            showFinalScreen();
+        });
+
+        function showFinalScreen() {
+            initialScreen.style.display = 'none';
+            finalScreen.style.display = 'block';
+            
+            // Create floating hearts
+            createFloatingHearts();
+            
+            // Show storybook after a delay
+            setTimeout(() => {
+                storybookSection.style.display = 'block';
+            }, 1000);
+        }
+
+        function createFloatingHearts() {
+            const hearts = ['💜', '❤️', '💕', '💖', '💗'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = window.innerHeight + 'px';
+                    document.body.appendChild(heart);
+
+                    // Remove heart after animation
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Carousel functions
+        function updateCarousel() {
+            const offset = -currentSlide * 100;
+            carouselInner.style.transform = `translateX(${offset}%)`;
+
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % photos.length;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + photos.length) % photos.length;
+            updateCarousel();
+        }
+
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Initialize
+        initCarousel();
+
+        // Keyboard navigation for carousel
+        document.addEventListener('keydown', (e) => {
+            if (storybookSection.style.display !== 'none') {
+                if (e.key === 'ArrowLeft') prevSlide();
+                if (e.key === 'ArrowRight') nextSlide();
+            }
+        });
+    </script>
+</body>
+</html>
